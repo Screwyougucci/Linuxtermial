@@ -2,12 +2,21 @@
   "name": "linuxtermial",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "scripts": {
+    "dev": "next dev",
+    "postinstall": "node scripts/copy-proxy-assets.mjs",
+    "build": "node scripts/copy-proxy-assets.mjs && next build",
+    "start": "next start"
+  },
   "dependencies": {
     "@vercel/sandbox": "3.9.1",
     "next": "15.5.28",
     "react": "19.1.2",
-    "react-dom": "19.1.2"
+    "react-dom": "19.1.2",
+    "@mercuryworkshop/scramjet": "2.1.0",
+    "@mercuryworkshop/scramjet-controller": "0.1.0",
+    "@mercuryworkshop/scramjet-utils": "0.1.0",
+    "@mercuryworkshop/libcurl-transport": "2.0.6"
   },
   "devDependencies": {
     "@types/node": "^22.18.0",
