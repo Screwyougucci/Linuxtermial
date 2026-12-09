@@ -181,13 +181,12 @@ async function startRelay(sandbox: Sandbox) {
   });
 
   if (health.exitCode !== 0) {
-    const started = await sandbox.runCommand({
+    await sandbox.runCommand({
       cmd: "npm",
       args: ["start"],
       cwd: RELAY_ROOT,
       detached: true
     });
-    if (started.exitCode !== 0) throw new Error("Could not start the Wisp relay.");
   }
 
   let ready = false;
