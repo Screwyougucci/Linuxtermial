@@ -490,7 +490,7 @@ export default function Home() {
               </div>
               {browserError && <div className="browser-error">⚠ {browserError}</div>}
             </div>
-            <div className="browser-foot"><span>◈ END-TO-END ENCRYPTED TRANSPORT</span><span>YOUR DESTINATION MAY STILL SEE THE RELAY IP</span></div>
+            <div className="browser-foot"><span>◈ TLS-ENCRYPTED BROWSER ↔ RELAY</span><span>HTTPS STAYS TLS; HTTP DOES NOT</span></div>
           </section>
 
           <section className={view === "terminal" ? "view-panel visible" : "view-panel"}>
