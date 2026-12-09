@@ -32,6 +32,16 @@ function readSession(value?: string): string | null {
   return id;
 }
 
+const PUBLIC_EGRESS_POLICY = {
+  mode: "custom" as const,
+  allowedDomains: ["*"],
+  deniedCIDRs: [
+    "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8",
+    "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.168.0.0/16",
+    "224.0.0.0/4", "240.0.0.0/4", "::1/128", "fc00::/7", "fe80::/10"
+  ]
+};
+
 async function sandboxFor(id: string) {
   const name = "lt-" + id;
   let sandbox: Sandbox;
@@ -44,11 +54,11 @@ async function sandboxFor(id: string) {
       timeout: 45 * 60 * 1000,
       persistent: true,
       resources: { vcpus: 1 },
-      networkPolicy: "allow-all"
+      networkPolicy: PUBLIC_EGRESS_POLICY
     });
   }
 
-  await sandbox.update({ networkPolicy: "allow-all" });
+  await sandbox.update({ networkPolicy: PUBLIC_EGRESS_POLICY });
   return sandbox;
 }
 
